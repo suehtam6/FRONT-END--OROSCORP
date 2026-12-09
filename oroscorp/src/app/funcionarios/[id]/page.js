@@ -66,8 +66,8 @@ export default function DetalheFuncionarioPage() {
           const setorDoFunc = Array.isArray(dadosFunc.setor)
             ? dadosFunc.setor[0]
             : typeof dadosFunc.setor === "object"
-            ? dadosFunc.setor
-            : null;
+              ? dadosFunc.setor
+              : null;
 
           if (resSetores && resSetores.ok) {
             const listaSetores = extrairLista(await resSetores.json());
@@ -105,7 +105,7 @@ export default function DetalheFuncionarioPage() {
               (dadosFunc?.nome &&
                 nomeFuncOc &&
                 String(nomeFuncOc).trim().toLowerCase() ===
-                  String(dadosFunc.nome).trim().toLowerCase())
+                String(dadosFunc.nome).trim().toLowerCase())
             );
           });
 
@@ -215,8 +215,8 @@ export default function DetalheFuncionarioPage() {
   const setorBasico = Array.isArray(funcionario.setor)
     ? funcionario.setor[0]
     : typeof funcionario.setor === "object"
-    ? funcionario.setor
-    : { nome: funcionario.setor || "Sem setor" };
+      ? funcionario.setor
+      : { nome: funcionario.setor || "Sem setor" };
 
   const setorObj = {
     ...setorBasico,
@@ -230,14 +230,14 @@ export default function DetalheFuncionarioPage() {
   const statusFuncObj = Array.isArray(funcionario.status_funcionario)
     ? funcionario.status_funcionario[0]
     : typeof funcionario.status_funcionario === "object"
-    ? funcionario.status_funcionario
-    : null;
+      ? funcionario.status_funcionario
+      : null;
 
   const statusTexto = String(
     statusFuncObj?.status ||
-      (typeof funcionario.status_funcionario === "string"
-        ? funcionario.status_funcionario
-        : "Ativo")
+    (typeof funcionario.status_funcionario === "string"
+      ? funcionario.status_funcionario
+      : "Ativo")
   ).trim();
 
   const idade = calcularIdade(funcionario.data_nascimento);
@@ -440,13 +440,14 @@ export default function DetalheFuncionarioPage() {
 
                     const isAberta = String(stTexto).toLowerCase().includes("abert");
 
+
                     return (
                       <tr key={idOc}>
                         <td>#{idOc}</td>
                         <td>
-                          <div style={{ fontWeight: 600, color: "#fff" }}>{epiNome}</div>
+                          <div className={styles.epiTitulo}>{epiNome}</div>
                           {descricaoOc && (
-                            <div style={{ fontSize: "12px", color: "#8e96a0", marginTop: "4px" }}>
+                            <div className={styles.epiDescricao}>
                               {descricaoOc}
                             </div>
                           )}
@@ -458,9 +459,8 @@ export default function DetalheFuncionarioPage() {
                         <td>{formatarDataHora(oc.data_hora || oc.data || oc.created_at)}</td>
                         <td>
                           <span
-                            className={`${styles.badgeContainer} ${
-                              isAberta ? styles.badgeLaranja : styles.badgeVerde
-                            }`}
+                            className={`${styles.badgeContainer} ${isAberta ? styles.badgeLaranja : styles.badgeVerde
+                              }`}
                           >
                             <span className={styles.dot} />
                             {stTexto}

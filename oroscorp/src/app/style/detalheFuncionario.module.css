@@ -65,6 +65,22 @@
   background: linear-gradient(90deg, #ff7900 0%, transparent 100%);
 }
 
+.epiTitulo {
+  font-weight: bold;
+  color: var(--texto-principal);
+  transition: color 0.2s ease;
+
+}
+
+.epiDescricao {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--texto-suave);
+  margin-top: 4px;
+  transition: color 0.2s ease;
+}
+
+
 .cabecalhoPerfil {
   display: flex;
   align-items: center;
